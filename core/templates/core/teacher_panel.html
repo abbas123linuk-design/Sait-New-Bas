@@ -1,0 +1,187 @@
+{% extends "core/base.html" %} 
+
+{% block content %}
+<div class="container-fluid">
+    
+    {# عنوان صفحه #}
+    <div class="row mb-4 animate__animated animate__fadeInDown">
+        <div class="col-12">
+            <h1 class="mt-4 text-primary"><i class="bi bi-person-workspace me-2"></i> {{ page_title }}</h1>
+            <p class="text-muted">خوش آمدید، استاد محترم! در اینجا می‌توانید عملکرد دانش‌آموزان خود را مشاهده کنید.</p>
+            <hr>
+        </div>
+    </div>
+    
+    {# فیلتر کلاس/شعبه #}
+    <div class="row mb-4">
+        <div class="col-md-4 col-sm-12">
+            <form method="GET" class="d-flex align-items-center">
+                <label for="branch_filter" class="form-label me-3 mb-0 fw-bold">فیلتر کلاس:</label>
+                <select name="branch" id="branch_filter" class="form-select" onchange="this.form.submit()">
+                    <option value="all" {% if not selected_branch_id or selected_branch_id == 'all' %}selected{% endif %}>
+                        نمایش همه کلاس‌ها
+                    </option>
+                    {% for branch in all_branches %}
+                        <option value="{{ branch.id }}" 
+                            {% if branch.id|stringformat:"i" == selected_branch_id %}selected{% endif %}>
+                            {{ branch.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </div>
+    
+    <div class="row animate__animated animate__fadeInUp">
+        
+        {% if my_students %}
+            
+            <div class="col-12 mb-3">
+                <h4 class="text-dark"><i class="bi bi-list-stars me-2"></i> لیست دانش‌آموزان منتسب</h4>
+            </div>
+
+            <div class="col-12">
+                <div class="card shadow border-0">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 text-center">
+                                <thead class="table-primary text-white">
+                                    <tr>
+                                        <th>نام دانش‌آموز</th>
+                                        <th>شعبه/کلاس</th>
+                                        <th><i class="bi bi-check-circle-fill me-1"></i> حضور</th>
+                                        <th><i class="bi bi-x-circle-fill me-1"></i> غیبت</th>
+                                        <th><i class="bi bi-currency-dollar me-1"></i> امتیازات (سکه)</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for stat in my_students %}
+                                    <tr class="student-row-effect">
+                                        <td><strong>{{ stat.student.user.get_full_name }}</strong></td>
+                                        
+                                        <td>
+                                            {% if stat.student.branch %}
+                                                <span class="badge bg-secondary">{{ stat.student.branch.name }}</span>
+                                            {% else %}
+                                                <span class="badge bg-danger">نامشخص</span>
+                                            {% endif %}
+                                        </td>
+                                        
+                                        <td>
+                                            <span class="badge bg-success rounded-pill">{{ stat.present }}</span>
+                                        </td>
+                                        
+                                        <td>
+                                            <span class="badge bg-danger rounded-pill">{{ stat.absent }}</span>
+                                        </td>
+                                        
+                                        <td>
+                                            <span class="badge bg-warning text-dark fs-6">{{ stat.total_coins }}</span>
+                                        </td>
+                                        
+                                        <td>
+                                            {# ✅ دکمه ثبت حضور و غیاب #}
+                                            <a href="{% url 'take_attendance' stat.student.id %}" class="btn btn-sm btn-outline-info me-1" title="ثبت حضور/غیاب">
+                                                <i class="bi bi-calendar-check"></i>
+                                            </a>
+                                            
+                                            {# ✅ دکمه امتیازدهی (با استفاده از داده‌های Modal) #}
+                                            <button type="button" class="btn btn-sm btn-outline-warning" 
+                                                data-bs-toggle="modal" 
+                                                data-bs-target="#awardModal" 
+                                                data-student-id="{{ stat.student.id }}" 
+                                                data-student-name="{{ stat.student.user.get_full_name }}"
+                                                title="امتیازدهی">
+                                                <i class="bi bi-currency-dollar"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        {% else %}
+            
+            {# پیام در صورت خالی بودن لیست #}
+            <div class="col-12">
+                <div class="alert alert-info text-center shadow animate__animated animate__pulse animate__infinite" role="alert">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    هیچ دانش‌آموزی در این کلاس یا به شما منتسب نشده است.
+                </div>
+            </div>
+
+        {% endif %}
+    </div>
+
+</div>
+
+{# ✅ Modal برای امتیازدهی #}
+<div class="modal fade" id="awardModal" tabindex="-1" aria-labelledby="awardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="awardModalLabel">اعطای امتیاز (سکه)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="awardForm" method="POST">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <p>در حال اعطای امتیاز به: <strong id="studentName"></strong></p>
+                    <div class="mb-3">
+                        <label for="coinAmount" class="form-label">مقدار سکه:</label>
+                        <input type="number" class="form-control" id="coinAmount" name="coin_amount" required min="1" placeholder="مثلاً 5">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+                    <button type="submit" class="btn btn-warning">اعطای امتیاز</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{# ✅ اسکریپت جاوا اسکریپت برای Modal #}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var awardModal = document.getElementById('awardModal');
+        awardModal.addEventListener('show.bs.modal', function (event) {
+            // دکمه‌ای که Modal را فعال کرده
+            var button = event.relatedTarget; 
+            
+            // استخراج اطلاعات از data-* attributes
+            var studentId = button.getAttribute('data-student-id');
+            var studentName = button.getAttribute('data-student-name');
+            
+            // به‌روزرسانی محتوای Modal
+            var studentNameElement = awardModal.querySelector('#studentName');
+            var awardForm = awardModal.querySelector('#awardForm');
+            
+            studentNameElement.textContent = studentName;
+            
+            // تنظیم action فرم برای ارسال به view صحیح
+            awardForm.action = `/teacher-panel/award-coins/${studentId}/`;
+            
+            // تمرکز روی فیلد مقدار سکه
+            var coinAmountInput = awardModal.querySelector('#coinAmount');
+            coinAmountInput.value = ''; // پاک کردن مقدار قبلی
+            setTimeout(() => coinAmountInput.focus(), 500); 
+        });
+    });
+</script>
+
+<style>
+    .student-row-effect:hover {
+        background-color: #f0f8ff; 
+        transform: scale(1.005);
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+</style>
+
+{% endblock content %}

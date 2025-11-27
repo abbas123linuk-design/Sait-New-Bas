@@ -1,0 +1,37 @@
+{% extends 'core/student_dashboard.html' %}
+{% load static %}
+
+{% block sub_content %}
+<div class="card p-4 shadow-lg news-detail-card" style="border-radius: 15px;">
+    
+    <h3 class="mb-4 text-primary fw-bold">{{ item.title }}</h3>
+    
+    <div class="text-muted mb-4 border-bottom pb-3 d-flex justify-content-between">
+        <small><i class="bi bi-calendar me-1"></i> تاریخ انتشار: {{ item.date_posted|date:"Y/m/d" }}</small>
+        <a href="{% url 'news_list' %}" class="text-decoration-none text-secondary">
+            <i class="bi bi-arrow-right-square-fill me-1"></i> بازگشت به لیست اخبار
+        </a>
+    </div>
+
+    <div class="text-center mb-4">
+        {% if item.video_url %}
+        <div class="ratio ratio-16x9 rounded-3 shadow-sm">
+            <iframe src="{{ item.video_url }}" 
+                    title="{{ item.title }}" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+        </div>
+        
+        {% elif item.image %}
+        <img src="{{ item.image.url }}" class="img-fluid rounded-3" alt="{{ item.title }}" 
+             style="max-height: 400px; object-fit: cover; width: 100%;">
+        {% endif %}
+    </div>
+
+    <div class="news-content mt-4" style="line-height: 2;">
+        {{ item.content|linebreaksbr }}
+    </div>
+
+</div>
+{% endblock %}

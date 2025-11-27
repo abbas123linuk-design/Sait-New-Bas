@@ -1,0 +1,61 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<style>
+    /* استایل اختصاصی برای اینکه صفحه تمام صفحه باشد */
+    body {
+        background-image: url('{{ bg_url }}');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+    .auth-box {
+        max-width: 400px;
+        margin: 80px auto;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .form-control {
+        border-radius: 25px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.5);
+        border: 1px solid #ddd;
+    }
+    .btn-custom {
+        border-radius: 25px;
+        padding: 10px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container">
+    <div class="auth-box text-center">
+        <h2 class="mb-4 text-primary fw-bold">ورود به مدرسه</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3 text-start">
+                <label class="form-label text-muted">نام کاربری</label>
+                <input type="text" name="username" class="form-control" placeholder="نام کاربری خود را وارد کنید" required>
+            </div>
+            
+            <div class="mb-4 text-start">
+                <label class="form-label text-muted">رمز عبور</label>
+                <input type="password" name="password" class="form-control" placeholder="رمز عبور" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-custom mb-3">ورود</button>
+        </form>
+
+        <hr>
+        <p class="mb-0">حساب کاربری ندارید؟</p>
+        <a href="{% url 'signup' %}" class="text-decoration-none fw-bold">ثبت نام کنید</a>
+    </div>
+</div>
+{% endblock %}

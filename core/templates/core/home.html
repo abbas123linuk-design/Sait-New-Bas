@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* تنظیم کامل ارتفاع و حذف margin */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* بک‌گراند داینامیک */
+body {
+    background-image: url('{{ bg_url }}');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* پنل شیشه‌ای */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+</style>
+
+<div class="row justify-content-center align-items-center" style="height: 100%;">
+    <div class="col-md-6 text-center">
+        <div class="glass-panel">
+            <h1 class="mb-4 text-primary">به مدرسه هوشمند خوش آمدید</h1>
+            <p class="lead">لطفا شعبه خود را انتخاب کنید:</p>
+            
+            <div class="dropdown">
+                <button class="btn btn-lg btn-primary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                    انتخاب شعبه
+                </button>
+                <ul class="dropdown-menu w-100 text-end">
+                    {% for branch in branches %}
+                        <li><a class="dropdown-item" href="{% url 'branch_dashboard' branch.id %}">{{ branch.name }}</a></li>
+                    {% empty %}
+                        <li><span class="dropdown-item disabled">شعبه‌ای یافت نشد</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

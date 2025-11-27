@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% block title %}داشبورد دانش‌آموز{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12 mb-4">
+            <h1 class="text-primary fw-bold">داشبورد دانش‌آموز</h1>
+            <p class="text-muted">خوش آمدید، {{ user.get_full_name|default:user.username }}</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group shadow-sm">
+                <a href="{% url 'news_list' %}" class="list-group-item list-group-item-action {% if request.path == '/news/' %}active{% endif %}">
+                    <i class="bi bi-newspaper me-2"></i> اخبار و اطلاعیه‌ها
+                </a>
+                <a href="{% url 'my_attendance' %}" class="list-group-item list-group-item-action {% if 'attendance' in request.path %}active{% endif %}">
+                    <i class="bi bi-calendar-check me-2"></i> حضور و غیاب من
+                </a>
+                <a href="{% url 'my_scores' %}" class="list-group-item list-group-item-action {% if 'scores' in request.path %}active{% endif %}">
+                    <i class="bi bi-award me-2"></i> امتیازات (سکه)
+                </a>
+                
+                <div class="list-group-item list-group-item-light mt-3">
+                    <p class="mb-1 fw-bold">استاد راهنما:</p>
+                    {% if student.teacher %}
+                        <p class="mb-0">{{ student.teacher.get_full_name|default:student.teacher.username }}</p>
+                    {% else %}
+                        <p class="mb-0 text-danger">استادی به شما اختصاص داده نشده است.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card p-4 shadow-sm">
+                {% block sub_content %}
+                    <h4 class="text-center text-secondary">لطفاً از منوی سمت راست یک گزینه را انتخاب کنید.</h4>
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

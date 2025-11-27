@@ -1,0 +1,57 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow mt-5">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">{{ page_title }}</h4>
+                </div>
+                <div class="card-body">
+                    
+                    <h5 class="mb-4">دانش‌آموز: <strong>{{ student.user.get_full_name }}</strong> (کلاس: {{ student.branch.name|default:"نامشخص" }})</h5>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        {# فیلد تاریخ #}
+                        <div class="mb-3">
+                            <label for="date" class="form-label fw-bold">تاریخ:</label>
+                            <input type="date" class="form-control" id="date" name="date" value="{{ today|date:'Y-m-d' }}" required>
+                        </div>
+                        
+                        {# فیلد حضور/غیاب #}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">وضعیت:</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="is_present" id="presentRadio" value="True" checked>
+                                <label class="form-check-label text-success" for="presentRadio">
+                                    حاضر <i class="bi bi-check-circle-fill"></i>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="is_present" id="absentRadio" value="False">
+                                <label class="form-check-label text-danger" for="absentRadio">
+                                    غایب <i class="bi bi-x-circle-fill"></i>
+                                </label>
+                            </div>
+                        </div>
+
+                        {# فیلد توضیحات #}
+                        <div class="mb-3">
+                            <label for="note" class="form-label fw-bold">توضیحات (اختیاری):</label>
+                            <textarea class="form-control" id="note" name="note" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <button type="submit" class="btn btn-primary me-md-2">ثبت وضعیت</button>
+                            <a href="{% url 'teacher_panel' %}" class="btn btn-secondary">بازگشت</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

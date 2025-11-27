@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 text-center">
+        <div class="glass-panel">
+            <h2 class="mb-5">شعبه: {{ branch.name }}</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-effect">
+                        <div class="card-body">
+                            <h3 class="card-title text-info">📰</h3>
+                            <h4>اطلاعات و اخبار</h4>
+                            <a href="{% url 'news_list' %}" class="btn btn-outline-info mt-3 stretched-link">مشاهده</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-effect">
+                        <div class="card-body">
+                            <h3 class="card-title text-warning">📅</h3>
+                            <h4>حضور و غیاب</h4>
+                            <a href="{% url 'my_attendance' %}" class="btn btn-outline-warning mt-3 stretched-link">مشاهده وضعیت</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm hover-effect">
+                        <div class="card-body">
+                            <h3 class="card-title text-success">💰</h3>
+                            <h4>امتیاز من</h4>
+                            <a href="{% url 'my_scores' %}" class="btn btn-outline-success mt-3 stretched-link">مشاهده سکه‌ها</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
