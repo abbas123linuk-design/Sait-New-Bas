@@ -1,0 +1,39 @@
+{% extends "core/student_dashboard.html" %}
+
+{% block sub_content %}
+<div class="row">
+    <div class="col-lg-12">
+        <h1 class="mt-4"><i class="bi bi-award me-2"></i> {{ page_title }}</h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card bg-info text-white shadow">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <i class="bi bi-coin fa-3x"></i>
+                    </div>
+                    <div class="col">
+                        <h5 class="card-title text-uppercase mb-1">امتیازات کلی (Coins)</h5>
+                        <div class="h2 mb-0">{{ student.coins }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">جزئیات امتیازات</h6>
+            </div>
+            <div class="card-body">
+                <p>امتیازات شما از طریق فعالیت‌های مختلف محاسبه می‌شوند.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock sub_content %}
